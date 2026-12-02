@@ -6,6 +6,8 @@ input_1 = read_input_line("test_01", sep="\n")
 input_1 = read_input_line(1, sep="\n")
 
 
+
+
 def part_1(lines: list[int]) -> int:
     c: Counter = Counter(lines)
     comm = c.most_common(3)
