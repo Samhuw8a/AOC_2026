@@ -72,12 +72,23 @@ def part_1(locations: list[Cords], IDs: dict[str, Cords]) -> CORD:
 
 
 def part_2(locations: list[Cords], IDs: dict[str, Cords]) -> CORD:
-    result = do_the_coordinate_walk(IDs, IDs["X"]).cords
-    # for i in IDs.keys():
-    # print(IDs[i])
-    # print()
-    # print(do_the_coordinate_walk(IDs, IDs["C"]))
-    return result
+    # complete reverse dependancies
+    G: defaultdict = defaultdict(set)
+    for loc in locations:
+        for i in loc.relative_to:
+            G[loc.name].add(i+"|F")
+            G[i].add(loc.name+"|R")
+    # do BFS from X and add to list in visited order
+    # then evaluate all nodes in the list in reverse Order
+    seen: list[str] = []
+    S: deque = deque(list(G["X"]))
+    while S:
+        node: str
+        direction: str
+        node, direction = S.popleft().split("|")
+        seen.append(node+direction)
+
+    return []
 
 
 def main() -> int:

@@ -7,7 +7,7 @@ input_8 = read_input_line(8, sep="\n")
 
 
 def part_1(seed: str, start: int, length: int) -> str:
-    print(seed, start, length)
+    # print(seed, start, length)
     string = ""
     for i in range(start-1, start+length-1):
         string += get_ith_char(seed, i)
@@ -23,6 +23,7 @@ def get_len_and_step_for_char(slen: int, idx: int) -> tuple[int, int]:
     return slen, step
 
 
+@lru_cache()
 def get_ith_char(seed: str, idx: int) -> str:
 
     slen, step = get_len_and_step_for_char(len(seed), idx)
